@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import { notFound } from 'next/navigation'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
@@ -11,7 +12,10 @@ import '../globals.css'
 // Fontes: Inter para textos e Space Grotesk nos títulos (teste no lugar da Unbounded).
 // A Space Grotesk é variável (pesos 300 a 700 num arquivo só), o que permite a animação de peso no hover.
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
+const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap' })
+// TESTE: PIXO RETO (fonte do Igor) nos títulos. Caracteres que ela não tem (ý, @, setas) caem na Space Grotesk.
+// O peso declarado como faixa evita que o navegador "engorde" a fonte artificialmente.
+const pixo = localFont({ src: '../../fonts/PixoReto-Regular.otf', variable: '--font-pixo', weight: '100 900', display: 'swap' })
 
 export const revalidate = 60
 
@@ -47,7 +51,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const lang = raw as Lang
   const settings = await getSettings()
   return (
-    <html lang={lang === 'pt' ? 'pt-BR' : 'en'} className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang={lang === 'pt' ? 'pt-BR' : 'en'} className={`${inter.variable} ${grotesk.variable} ${pixo.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
       </head>

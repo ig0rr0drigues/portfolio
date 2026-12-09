@@ -4,6 +4,7 @@
   O site segue o tema claro ou escuro do sistema de quem visita.
 */
 :root {
+  --font-display: var(--font-pixo), var(--font-grotesk);
   --papel: #f4f2ee;
   --papel-elevado: #ebe8e2;
   --linha: #d9d6d0;
