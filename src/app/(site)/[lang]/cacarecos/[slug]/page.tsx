@@ -39,8 +39,8 @@ export default async function ArchiveItemPage({ params }: Props) {
       p={p}
       all={all}
       lang={lang}
-      basePath={`/${lang}/arquivo`}
-      backHref={`/${lang}/arquivo`}
+      basePath={`/${lang}/cacarecos`}
+      backHref={`/${lang}/cacarecos`}
       backLabel={ui[lang].archiveBack}
       nextLabel={ui[lang].archiveNext}
     />

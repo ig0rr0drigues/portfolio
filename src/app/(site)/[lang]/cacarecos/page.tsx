@@ -11,10 +11,10 @@ export const revalidate = 60
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
-  return { title: lang === 'en' ? 'Archive' : 'Arquivo' }
+  return { title: lang === 'en' ? 'Archive' : 'Cacarecos' }
 }
 
-// Página Arquivo: peças pontuais em formato de catálogo, com título sempre visível.
+// Página Cacarecos (antigo Arquivo): peças pontuais em formato de catálogo, com título sempre visível.
 export default async function Archive({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: raw } = await params
   const lang: Lang = isLang(raw) ? raw : 'pt'
@@ -48,7 +48,7 @@ export default async function Archive({ params }: { params: Promise<{ lang: stri
               key={p.slug}
               className={`card card--archive reveal reveal--media${p.coverVideo || p.coverVimeo ? ' card--video' : ''}`}
               style={{ '--d': `${(i % 4) * 90}ms` } as React.CSSProperties}
-              href={`/${lang}/arquivo/${p.slug}`}
+              href={`/${lang}/cacarecos/${p.slug}`}
             >
               <span className="card__media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

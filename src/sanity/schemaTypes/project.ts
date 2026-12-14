@@ -15,11 +15,11 @@ export const project = defineType({
       title: 'Onde aparece',
       type: 'string',
       group: 'info',
-      description: 'Trabalhos são os projetos principais (home). Arquivo é para peças pontuais. Mude para mover entre os dois e depois ajuste a lista de ordem correspondente.',
+      description: 'Trabalhos são os projetos principais (home). Cacarecos é para peças pontuais. Mude para mover entre os dois e depois ajuste a lista de ordem correspondente.',
       options: {
         list: [
           { title: 'Trabalhos', value: 'work' },
-          { title: 'Arquivo', value: 'archive' },
+          { title: 'Cacarecos', value: 'archive' },
         ],
         layout: 'radio',
         direction: 'horizontal',

@@ -19,10 +19,10 @@ export function paragraphs(text: string): string[] {
 export const ui = {
   pt: {
     work: 'Trabalhos',
-    archive: 'Arquivo',
-    archiveBack: 'Todo o arquivo',
-    archiveNext: 'Próxima peça',
-    archiveEmpty: 'Nada no arquivo ainda.',
+    archive: 'Cacarecos',
+    archiveBack: 'Todos os cacarecos',
+    archiveNext: 'Próximo cacareco',
+    archiveEmpty: 'Nenhum cacareco por aqui ainda.',
     about: 'Sobre',
     contact: 'Contato',
     back: 'Todos os trabalhos',

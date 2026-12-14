@@ -30,7 +30,7 @@ export function ProjectView({ p, all, lang, basePath, backHref, backLabel, nextL
   const team = (p.team || []).filter((m) => m.name)
   const recognition = (p.recognition || []).filter(Boolean)
 
-  const isArchive = basePath.endsWith('/arquivo')
+  const isArchive = basePath.endsWith('/cacarecos')
   const listLabel = isArchive ? t.archive : t.work
 
   return (

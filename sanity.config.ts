@@ -18,7 +18,7 @@ export default defineConfig({
     templates: (prev) => [
       ...prev.filter((t) => t.schemaType !== 'project'),
       { id: 'project-work', title: 'Projeto (Trabalhos)', schemaType: 'project', value: { section: 'work' } },
-      { id: 'project-archive', title: 'Peça do Arquivo', schemaType: 'project', value: { section: 'archive' } },
+      { id: 'project-archive', title: 'Cacareco', schemaType: 'project', value: { section: 'archive' } },
     ],
   },
   plugins: [
@@ -39,11 +39,11 @@ export default defineConfig({
                   .initialValueTemplates([S.initialValueTemplateItem('project-work')])
               ),
             S.listItem()
-              .title('Arquivo')
+              .title('Cacarecos')
               .id('arquivo')
               .child(
                 S.documentList()
-                  .title('Arquivo')
+                  .title('Cacarecos')
                   .schemaType('project')
                   .filter('_type == "project" && section == "archive"')
                   .initialValueTemplates([S.initialValueTemplateItem('project-archive')])
@@ -54,9 +54,9 @@ export default defineConfig({
               .id('projectOrder')
               .child(S.document().schemaType('projectOrder').documentId('projectOrder').title('Ordem dos projetos')),
             S.listItem()
-              .title('Ordem do arquivo')
+              .title('Ordem dos cacarecos')
               .id('archiveOrder')
-              .child(S.document().schemaType('archiveOrder').documentId('archiveOrder').title('Ordem do arquivo')),
+              .child(S.document().schemaType('archiveOrder').documentId('archiveOrder').title('Ordem dos cacarecos')),
             S.divider(),
             S.listItem()
               .title('Configurações do site')
