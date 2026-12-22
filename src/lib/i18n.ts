@@ -43,7 +43,7 @@ export const ui = {
     project: 'Trabalho',
     tools: 'Ferramentas',
     education: 'Formação',
-    offClock: 'Fora do estúdio',
+    offClock: 'Fora da agência',
     contactLead: ['Vamos', 'conversar.'],
     copy: 'Copiar e-mail',
     copied: 'E-mail copiado',
