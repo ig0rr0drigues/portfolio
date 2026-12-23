@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 
 // Os blocos que você empilha dentro de um projeto.
 
@@ -53,6 +53,48 @@ export const imagePairBlock = defineType({
   preview: {
     select: { media: 'left' },
     prepare: ({ media }) => ({ title: 'Duas imagens', subtitle: 'Lado a lado', media }),
+  },
+})
+
+export const imageGridBlock = defineType({
+  name: 'imageGridBlock',
+  title: 'Grade de imagens (2 a 4)',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'images',
+      title: 'Imagens',
+      type: 'array',
+      description: 'De 2 a 4 imagens, na ordem em que aparecem (da esquerda para a direita). Arraste para reordenar.',
+      of: [defineArrayMember({ type: 'image', options: { hotspot: true } })],
+      options: { layout: 'grid' },
+      validation: (r) => r.required().min(2).max(4),
+    }),
+    defineField({
+      name: 'ratio',
+      title: 'Proporção',
+      type: 'string',
+      description: 'Todas as imagens são recortadas na mesma proporção. Use o "hotspot" de cada uma para escolher o centro do recorte.',
+      options: {
+        list: [
+          { title: 'Vertical 4:5', value: '4:5' },
+          { title: 'Vertical 9:16 (stories)', value: '9:16' },
+          { title: 'Vertical 3:4', value: '3:4' },
+          { title: 'Quadrada 1:1', value: '1:1' },
+          { title: 'Horizontal 16:9', value: '16:9' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: '4:5',
+    }),
+    defineField({ name: 'caption', title: 'Legenda (opcional)', type: 'localeString' }),
+  ],
+  preview: {
+    select: { images: 'images', media: 'images.0' },
+    prepare: ({ images, media }) => {
+      const n = Array.isArray(images) ? images.length : 0
+      return { title: `Grade de ${n || '—'} imagens`, subtitle: 'Lado a lado', media }
+    },
   },
 })
 

@@ -145,11 +145,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--laranja); outli
 /* Blocos */
 .blocks { display: flex; flex-direction: column; gap: var(--respiro); }
 .blocks figure { margin: 0; }
-.block-image, .block-pair, .block-video { margin-inline: var(--respiro); }
+.block-image, .block-pair, .block-grid, .block-video { margin-inline: var(--respiro); }
 .media { display: block; overflow: hidden; isolation: isolate; border-radius: var(--raio); background: var(--papel-elevado); }
 .media--video { background: #000; }
 .media--video:has(.vimeo--tall) { width: fit-content; margin-inline: auto; }
-.block-image img, .block-pair img { display: block; width: 100%; height: auto; }
+.block-grid__row { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--respiro); }
+.block-grid--2 { --cols: 2; } .block-grid--3 { --cols: 3; } .block-grid--4 { --cols: 4; }
+.block-grid img { object-fit: cover; }
+.block-image img, .block-grid img, .block-pair img { display: block; width: 100%; height: auto; }
 .block-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--respiro); }
 .block-pair img { object-fit: cover; }
 .block-text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); padding-block: clamp(48px, 7vw, 112px); }
@@ -313,6 +316,8 @@ html.has-reveal .card.reveal--media.is-in:hover img { transform: scale(1.03); }
 @media (max-width: 600px) {
   .grid { --cols: 1 !important; }
   .block-pair { grid-template-columns: 1fr; }
+  .block-grid--2, .block-grid--3 { --cols: 1; }
+  .block-grid--4 { --cols: 2; }
   .header { flex-direction: column; align-items: flex-start; }
   .nav { padding-left: 12px; gap: var(--space-3) var(--space-4); flex-wrap: wrap; }
   .vimeo--tall { width: 100%; height: auto; }

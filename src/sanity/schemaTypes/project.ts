@@ -113,6 +113,7 @@ export const project = defineType({
       of: [
         defineArrayMember({ type: 'imageBlock' }),
         defineArrayMember({ type: 'imagePairBlock' }),
+        defineArrayMember({ type: 'imageGridBlock' }),
         defineArrayMember({ type: 'textBlock' }),
         defineArrayMember({ type: 'vimeoBlock' }),
       ],

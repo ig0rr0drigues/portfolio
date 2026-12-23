@@ -57,6 +57,23 @@ export function Blocks({ blocks, lang, title }: { blocks: Block[]; lang: Lang; t
               </div>
             )
           }
+          case 'imageGridBlock': {
+            const imgs = (b.images || []).filter((x) => x?.url)
+            if (!imgs.length) return null
+            const r = parseRatio(b.ratio, 4 / 5)
+            const cols = Math.min(Math.max(imgs.length, 2), 4)
+            return (
+              <figure key={b._key} className={`block-grid block-grid--${cols} reveal reveal--media`}>
+                <div className="block-grid__row">
+                  {imgs.map((img) => {
+                    n++
+                    return <Img key={`${b._key}-${n}`} img={img} alt={`${title} — ${t.image} ${n}`} sizes={`(max-width: 600px) 100vw, ${Math.round(100 / cols)}vw`} ratio={r} />
+                  })}
+                </div>
+                <Caption text={L(b.caption, lang)} />
+              </figure>
+            )
+          }
           case 'textBlock': {
             const heading = L(b.heading, lang)
             const body = pickRich(b.body, lang)

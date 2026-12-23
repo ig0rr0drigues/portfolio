@@ -23,6 +23,7 @@ export type ProjectCard = {
 export type Block =
   | { _type: 'imageBlock'; _key: string; image: SanityImg; caption?: Localized }
   | { _type: 'imagePairBlock'; _key: string; left: SanityImg; right: SanityImg; ratio?: string }
+  | { _type: 'imageGridBlock'; _key: string; images?: SanityImg[]; ratio?: string; caption?: Localized }
   | { _type: 'textBlock'; _key: string; heading?: Localized; body?: LocalizedRich }
   | { _type: 'vimeoBlock'; _key: string; url?: string; ratio?: string; customWidth?: number; customHeight?: number; loop?: boolean; caption?: Localized }
 

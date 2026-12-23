@@ -18,7 +18,7 @@ export const projectQuery = `*[_type == "project" && slug.current == $slug][0] {
   cover ${imageFields},
   content[] {
     _type, _key, caption, heading, body, url, ratio, customWidth, customHeight, loop,
-    image ${imageFields}, left ${imageFields}, right ${imageFields}
+    image ${imageFields}, left ${imageFields}, right ${imageFields}, images[] ${imageFields}
   }
 }`
 
