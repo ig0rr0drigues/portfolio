@@ -169,7 +169,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--laranja); outli
 .box__body ul { margin: 0; padding-left: 1.1em; }
 .box__body li + li { margin-top: var(--space-1); }
 .box--lead .box__body { font-size: clamp(18px, 1.5vw, 24px); }
-.project-intro { margin-bottom: 0; }
+/* A primeira arte do case fica num bloco separado: mesmo respiro entre ela, a descrição e o resto */
+.project-main > .blocks ~ .blocks, .project-main > .project-intro { margin-top: var(--respiro); }
 .rich-link { text-decoration: none; background-image: linear-gradient(var(--laranja), var(--laranja)); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.25s var(--ease), color 0.2s; }
 .rich-link:hover { color: var(--laranja-texto); background-size: 100% 2px; }
 .vimeo { position: relative; width: 100%; margin-inline: auto; }
