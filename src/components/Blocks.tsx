@@ -87,7 +87,7 @@ export function Blocks({ blocks, lang, title, start = 0, eagerFirst = true }: { 
           }
           case 'videoSetBlock': {
             const items = (b.videos || [])
-              .map((v) => ({ key: v._key, src: v.url ? vimeoEmbedUrl(v.url) : null, label: L(v.label, lang) }))
+              .map((v) => ({ key: v._key, src: v.url ? vimeoEmbedUrl(v.url, false, !!b.playOnView) : null, label: L(v.label, lang) }))
               .filter((v): v is { key: string; src: string; label: string } => !!v.src)
               .map((v) => ({ ...v, title: v.label ? `${title} — ${v.label}` : `${title} — ${t.video}` }))
             if (!items.length) return null
@@ -107,7 +107,7 @@ export function Blocks({ blocks, lang, title, start = 0, eagerFirst = true }: { 
                     </section>
                   </div>
                 )}
-                <VideoSet items={items} ratio={parseRatio(b.ratio, 9 / 16)} />
+                <VideoSet items={items} ratio={parseRatio(b.ratio, 9 / 16)} playOnView={!!b.playOnView} />
               </div>
             )
           }
@@ -116,7 +116,7 @@ export function Blocks({ blocks, lang, title, start = 0, eagerFirst = true }: { 
             return (
               <figure key={b._key} className="block-video reveal reveal--media">
                 <div className="media media--video">
-                  <Vimeo url={b.url} ratio={b.ratio} customWidth={b.customWidth} customHeight={b.customHeight} loop={b.loop} title={L(b.caption, lang) || `${title} — ${t.video}`} />
+                  <Vimeo url={b.url} ratio={b.ratio} customWidth={b.customWidth} customHeight={b.customHeight} loop={b.loop} playOnView={b.playOnView} title={L(b.caption, lang) || `${title} — ${t.video}`} />
                 </div>
                 <Caption text={L(b.caption, lang)} />
               </figure>

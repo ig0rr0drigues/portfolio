@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { playWhenCentered } from '@/lib/playOnView'
 
 /*
   Série de vídeos do Vimeo lado a lado (no celular, carrossel com rolagem lateral).
@@ -9,12 +10,14 @@ import { useEffect, useRef } from 'react'
 */
 const ORIGIN = 'https://player.vimeo.com'
 
-export function VideoSet({ items, ratio }: { items: { key: string; src: string; title: string; label: string }[]; ratio: number }) {
+export function VideoSet({ items, ratio, playOnView }: { items: { key: string; src: string; title: string; label: string }[]; ratio: number; playOnView?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const root = ref.current
     if (!root) return
+    // Tocam juntos ao chegar no centro da tela (sem som, em loop).
+    if (playOnView) return playWhenCentered(root)
     const frames = () => Array.from(root.querySelectorAll('iframe'))
     const post = (f: HTMLIFrameElement, method: string, value?: unknown) =>
       f.contentWindow?.postMessage(JSON.stringify(value === undefined ? { method } : { method, value }), ORIGIN)
@@ -34,7 +37,7 @@ export function VideoSet({ items, ratio }: { items: { key: string; src: string; 
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [])
+  }, [playOnView])
 
   return (
     <div ref={ref} className="video-set reveal reveal--media" style={{ '--n': items.length } as React.CSSProperties}>
@@ -45,7 +48,6 @@ export function VideoSet({ items, ratio }: { items: { key: string; src: string; 
               <iframe src={v.src} title={v.title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
             </div>
           </div>
-          {v.label && <figcaption className="caption">{v.label}</figcaption>}
         </figure>
       ))}
     </div>

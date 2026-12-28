@@ -25,9 +25,9 @@ export type Block =
   | { _type: 'imageBlock'; _key: string; image: SanityImg; caption?: Localized }
   | { _type: 'imagePairBlock'; _key: string; left: SanityImg; right: SanityImg; ratio?: string }
   | { _type: 'imageGridBlock'; _key: string; images?: SanityImg[]; ratio?: string; layout?: 'row' | 'grid2'; caption?: Localized }
-  | { _type: 'videoSetBlock'; _key: string; heading?: Localized; intro?: Localized; ratio?: string; videos?: { _key: string; url?: string; label?: Localized }[] }
+  | { _type: 'videoSetBlock'; _key: string; heading?: Localized; intro?: Localized; ratio?: string; playOnView?: boolean; videos?: { _key: string; url?: string; label?: Localized }[] }
   | { _type: 'textBlock'; _key: string; heading?: Localized; body?: LocalizedRich }
-  | { _type: 'vimeoBlock'; _key: string; url?: string; ratio?: string; customWidth?: number; customHeight?: number; loop?: boolean; caption?: Localized }
+  | { _type: 'vimeoBlock'; _key: string; url?: string; ratio?: string; customWidth?: number; customHeight?: number; loop?: boolean; playOnView?: boolean; caption?: Localized }
 
 export type Project = ProjectCard & {
   client?: string

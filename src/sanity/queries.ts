@@ -17,7 +17,7 @@ export const projectQuery = `*[_type == "project" && slug.current == $slug][0] {
   title, "slug": slug.current, "section": coalesce(section, "work"), tagline, seoDescription, year, client, agency, type, role, description, team, recognition,
   cover ${imageFields},
   content[] {
-    _type, _key, caption, heading, body, url, ratio, customWidth, customHeight, loop, layout, intro, videos,
+    _type, _key, caption, heading, body, url, ratio, customWidth, customHeight, loop, playOnView, layout, intro, videos,
     image ${imageFields}, left ${imageFields}, right ${imageFields},
     images[] { hotspot, alt, "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height }
   }

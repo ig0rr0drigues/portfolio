@@ -121,7 +121,7 @@ export const videoSetBlock = defineType({
   name: 'videoSetBlock',
   title: 'Série de vídeos (Vimeo, lado a lado)',
   type: 'object',
-  description: 'Vídeos com som, que a pessoa dá play. No celular viram um carrossel. Ao dar play em um, os outros pausam.',
+  description: 'Vídeos lado a lado; no celular viram um carrossel. Sem tocar sozinho: ao dar play em um, os outros pausam.',
   fields: [
     defineField({ name: 'heading', title: 'Título (opcional)', type: 'localeString' }),
     defineField({ name: 'intro', title: 'Texto de apoio (opcional)', type: 'localeText' }),
@@ -148,6 +148,13 @@ export const videoSetBlock = defineType({
       type: 'string',
       options: { list: [{ title: 'Vertical 9:16', value: '9:16' }, { title: 'Vertical 4:5', value: '4:5' }, { title: 'Quadrada 1:1', value: '1:1' }, { title: 'Horizontal 16:9', value: '16:9' }], layout: 'radio' },
       initialValue: '9:16',
+    }),
+    defineField({
+      name: 'playOnView',
+      title: 'Tocar quando chegar no centro da tela',
+      type: 'boolean',
+      description: 'Todos começam sem som e em loop quando a série chega ao meio da tela. Ao ligar o som de um, os outros ficam mudos.',
+      initialValue: false,
     }),
   ],
   preview: {
@@ -229,6 +236,14 @@ export const vimeoBlock = defineType({
       type: 'boolean',
       description: 'Bom para vídeos curtos que funcionam como imagem animada. Desligado: o visitante aperta o play.',
       initialValue: false,
+    }),
+    defineField({
+      name: 'playOnView',
+      title: 'Tocar quando chegar no centro da tela',
+      type: 'boolean',
+      description: 'Começa sem som e em loop quando o vídeo chega ao meio da tela, e pausa ao sair. Os controles continuam, para ligar o som.',
+      initialValue: false,
+      hidden: ({ parent }) => !!parent?.loop,
     }),
     defineField({ name: 'caption', title: 'Legenda (opcional)', type: 'localeString' }),
   ],
