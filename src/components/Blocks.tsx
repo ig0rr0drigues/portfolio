@@ -32,9 +32,9 @@ function Caption({ text }: { text: string }) {
   return <p className="caption wrap">{text}</p>
 }
 
-export function Blocks({ blocks, lang, title }: { blocks: Block[]; lang: Lang; title: string }) {
+export function Blocks({ blocks, lang, title, start = 0, eagerFirst = true }: { blocks: Block[]; lang: Lang; title: string; start?: number; eagerFirst?: boolean }) {
   const t = ui[lang]
-  let n = 0
+  let n = start
   return (
     <div className="blocks">
       {blocks.map((b, i) => {
@@ -43,7 +43,7 @@ export function Blocks({ blocks, lang, title }: { blocks: Block[]; lang: Lang; t
             n++
             return (
               <figure key={b._key} className="block-image reveal reveal--media">
-                <Img img={b.image} alt={`${title} — ${t.image} ${n}`} sizes="100vw" eager={i === 0} />
+                <Img img={b.image} alt={`${title} — ${t.image} ${n}`} sizes="100vw" eager={eagerFirst && i === 0} />
                 <Caption text={L(b.caption, lang)} />
               </figure>
             )

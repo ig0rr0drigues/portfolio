@@ -29,6 +29,15 @@ export function ProjectView({ p, all, lang, basePath, backHref, backLabel, nextL
   const desc = paragraphs(L(p.description, lang))
   const team = (p.team || []).filter((m) => m.name)
   const recognition = (p.recognition || []).filter(Boolean)
+  const meta = [type, p.year ? String(p.year) : '', p.client].filter(Boolean) as string[]
+  const hasCredits = !!(role || p.client || p.agency || p.year || team.length || recognition.length)
+
+  // A primeira imagem ou vídeo do case sobe para logo abaixo do título (primeira tela).
+  const blocks = p.content || []
+  const first = blocks[0]
+  const hero = first && first._type !== 'textBlock' ? first : null
+  const rest = hero ? blocks.slice(1) : blocks
+  const heroImages = !hero ? 0 : hero._type === 'imageBlock' ? 1 : hero._type === 'imagePairBlock' ? 2 : hero._type === 'imageGridBlock' ? (hero.images || []).length : 0
 
   const isArchive = basePath.endsWith('/cacarecos')
   const listLabel = isArchive ? t.archive : t.work
@@ -52,6 +61,7 @@ export function ProjectView({ p, all, lang, basePath, backHref, backLabel, nextL
         </ol>
       </nav>
     <article className="project-main">
+      {/* Abertura compacta: título e uma linha de informações. A arte vem logo abaixo, na primeira tela. */}
       <header className="wrap project-head">
         <Link className="back" href={backHref}>
           <span aria-hidden="true">←</span> {backLabel}
@@ -63,63 +73,85 @@ export function ProjectView({ p, all, lang, basePath, backHref, backLabel, nextL
             </span>
           </span>
         </h1>
-        {(type || p.year) && <p className="project-type reveal" style={{ '--d': '250ms' } as React.CSSProperties}>{[type, p.year].filter(Boolean).join(' · ')}</p>}
-        {desc.length > 0 && (
-          <div className="project-desc reveal" style={{ '--d': '350ms' } as React.CSSProperties}>
+        {meta.length > 0 && (
+          <p className="project-type reveal" style={{ '--d': '200ms' } as React.CSSProperties}>
+            {meta.join(' · ')}
+          </p>
+        )}
+      </header>
+
+      {hero && <Blocks blocks={[hero]} lang={lang} title={p.title} />}
+
+      {desc.length > 0 && (
+        <section className="wrap project-intro">
+          <div className="project-desc reveal">
             {desc.map((d, j) => (
               <p key={j}>
                 <Lines text={d} />
               </p>
             ))}
           </div>
-        )}
-        <dl className="credits reveal" style={{ '--d': '450ms' } as React.CSSProperties}>
-          {role && (
-            <div className="wide">
-              <dt className="rotulo">{t.role}</dt>
-              <dd>{role}</dd>
-            </div>
-          )}
-          {p.client && (
-            <div>
-              <dt className="rotulo">{t.client}</dt>
-              <dd>{p.client}</dd>
-            </div>
-          )}
-          {p.agency && (
-            <div>
-              <dt className="rotulo">{t.agency}</dt>
-              <dd>{p.agency}</dd>
-            </div>
-          )}
-          {p.year && (
-            <div>
-              <dt className="rotulo">{t.year}</dt>
-              <dd>{p.year}</dd>
-            </div>
-          )}
-          {team.length > 0 && (
-            <div className="wide">
-              <dt className="rotulo">{t.team}</dt>
-              <dd>{team.map((m) => (m.role ? `${m.role}: ${m.name}` : m.name)).join(' · ')}</dd>
-            </div>
-          )}
-          {recognition.length > 0 && (
-            <div className="wide">
-              <dt className="rotulo">{t.recognition}</dt>
-              <dd>
-                {recognition.map((r, j) => (
-                  <span key={j} style={{ display: 'block' }}>
-                    {r}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          )}
-        </dl>
-      </header>
+        </section>
+      )}
 
-      <Blocks blocks={p.content || []} lang={lang} title={p.title} />
+      <Blocks blocks={rest} lang={lang} title={p.title} start={heroImages} eagerFirst={!hero} />
+
+      {/* Ficha técnica no fim do case */}
+      {hasCredits && (
+        <section className="wrap project-credits" aria-label={t.credits}>
+          <p className="rotulo project-credits__label">{t.credits}</p>
+          <dl className="credits reveal">
+            {role && (
+              <div>
+                <dt className="rotulo">{t.role}</dt>
+                <dd>{role}</dd>
+              </div>
+            )}
+            {p.client && (
+              <div>
+                <dt className="rotulo">{t.client}</dt>
+                <dd>{p.client}</dd>
+              </div>
+            )}
+            {p.agency && (
+              <div>
+                <dt className="rotulo">{t.agency}</dt>
+                <dd>{p.agency}</dd>
+              </div>
+            )}
+            {p.year && (
+              <div>
+                <dt className="rotulo">{t.year}</dt>
+                <dd>{p.year}</dd>
+              </div>
+            )}
+            {team.length > 0 && (
+              <div className="wide">
+                <dt className="rotulo">{t.team}</dt>
+                <dd>
+                  {team.map((m, j) => (
+                    <span key={j} className="credits__person">
+                      {m.role ? <><span className="credits__role">{m.role}</span> {m.name}</> : m.name}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
+            {recognition.length > 0 && (
+              <div className="wide">
+                <dt className="rotulo">{t.recognition}</dt>
+                <dd>
+                  {recognition.map((r, j) => (
+                    <span key={j} style={{ display: 'block' }}>
+                      {r}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      )}
 
       {next && next.slug !== p.slug && (
         <Link className="wrap next reveal" href={`${basePath}/${next.slug}`}>
