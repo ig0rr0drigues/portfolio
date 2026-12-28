@@ -14,7 +14,7 @@ export const sectionQuery = `{
 }`
 
 export const projectQuery = `*[_type == "project" && slug.current == $slug][0] {
-  title, "slug": slug.current, year, client, agency, type, role, description, team, recognition,
+  title, "slug": slug.current, "section": coalesce(section, "work"), year, client, agency, type, role, description, team, recognition,
   cover ${imageFields},
   content[] {
     _type, _key, caption, heading, body, url, ratio, customWidth, customHeight, loop,

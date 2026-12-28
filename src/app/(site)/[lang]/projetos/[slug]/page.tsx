@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { getProject, getProjects } from '@/lib/data'
 import { imageUrl } from '@/lib/image'
 import { isLang, L, ui, type Lang } from '@/lib/i18n'
@@ -34,6 +34,8 @@ export default async function ProjectPage({ params }: Props) {
   const lang: Lang = isLang(raw) ? raw : 'pt'
   const [p, all] = await Promise.all([getProject(slug), getProjects()])
   if (!p) notFound()
+  // Peça que foi para os Cacarecos: o link antigo leva para o endereço novo.
+  if (p.section === 'archive') permanentRedirect(`/${lang}/cacarecos/${slug}`)
   return (
     <ProjectView
       p={p}

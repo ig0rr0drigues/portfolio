@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { ProjectView } from '@/components/ProjectView'
 import { getArchive, getProject } from '@/lib/data'
 import { imageUrl } from '@/lib/image'
@@ -34,6 +34,8 @@ export default async function ArchiveItemPage({ params }: Props) {
   const lang: Lang = isLang(raw) ? raw : 'pt'
   const [p, all] = await Promise.all([getProject(slug), getArchive()])
   if (!p) notFound()
+  // Projeto que voltou para Trabalhos: o link leva para o endereço certo.
+  if (p.section !== 'archive') permanentRedirect(`/${lang}/projetos/${slug}`)
   return (
     <ProjectView
       p={p}
