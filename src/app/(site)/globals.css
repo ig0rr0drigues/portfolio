@@ -149,7 +149,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--laranja); outli
 
 /* Blocos */
 .blocks { display: flex; flex-direction: column; gap: var(--respiro); }
-.blocks figure { margin: 0; }
+.blocks figure { margin-block: 0; }
 .block-image, .block-pair, .block-grid, .block-video { margin-inline: var(--respiro); }
 .media { display: block; overflow: hidden; isolation: isolate; border-radius: var(--raio); background: var(--papel-elevado); }
 .media--video { background: #000; }
