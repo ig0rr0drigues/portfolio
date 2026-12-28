@@ -83,15 +83,17 @@ export function ProjectView({ p, all, lang, basePath, backHref, backLabel, nextL
       {hero && <Blocks blocks={[hero]} lang={lang} title={p.title} />}
 
       {desc.length > 0 && (
-        <section className="wrap project-intro">
-          <div className="project-desc reveal">
-            {desc.map((d, j) => (
-              <p key={j}>
-                <Lines text={d} />
-              </p>
-            ))}
-          </div>
-        </section>
+        <div className="block-boxes project-intro">
+          <section className="box box--lead reveal">
+            <div className="box__body">
+              {desc.map((d, j) => (
+                <p key={j}>
+                  <Lines text={d} />
+                </p>
+              ))}
+            </div>
+          </section>
+        </div>
       )}
 
       <Blocks blocks={rest} lang={lang} title={p.title} start={heroImages} eagerFirst={!hero} />

@@ -3,7 +3,6 @@ import { L, ui, type Lang } from '@/lib/i18n'
 import type { Block, SanityImg } from '@/lib/types'
 import { Vimeo } from './Vimeo'
 import { pickRich, RichText } from './RichText'
-import { FluidText } from './FluidText'
 
 function Img({ img, alt, sizes, ratio, eager }: { img: SanityImg; alt: string; sizes: string; ratio?: number; eager?: boolean }) {
   if (!img?.url) return null
@@ -37,7 +36,18 @@ export function Blocks({ blocks, lang, title, start = 0, eagerFirst = true }: { 
   let n = start
   return (
     <div className="blocks">
-      {blocks.map((b, i) => {
+      {groupTexts(blocks).map((item, i) => {
+        if (Array.isArray(item)) {
+          // Textos seguidos viram caixas lado a lado (duas por linha).
+          return (
+            <div key={item[0]._key} className="block-boxes">
+              {item.map((b, j) => (
+                <TextBox key={b._key} b={b} lang={lang} delay={j * 100} />
+              ))}
+            </div>
+          )
+        }
+        const b = item
         switch (b._type) {
           case 'imageBlock':
             n++
@@ -74,23 +84,6 @@ export function Blocks({ blocks, lang, title, start = 0, eagerFirst = true }: { 
               </figure>
             )
           }
-          case 'textBlock': {
-            const heading = L(b.heading, lang)
-            const body = pickRich(b.body, lang)
-            if (!heading && !body.length) return null
-            return (
-              <section key={b._key} className={`block-text wrap${heading ? '' : ' block-text--plain'}`}>
-                {heading && (
-                  <h2 className="block-text__heading reveal">
-                    <FluidText text={heading} radius={3} />
-                  </h2>
-                )}
-                <div className="block-text__body reveal" style={{ '--d': '120ms' } as React.CSSProperties}>
-                  <RichText blocks={body} />
-                </div>
-              </section>
-            )
-          }
           case 'vimeoBlock':
             if (!b.url) return null
             return (
@@ -106,5 +99,37 @@ export function Blocks({ blocks, lang, title, start = 0, eagerFirst = true }: { 
         }
       })}
     </div>
+  )
+}
+
+type TextB = Extract<Block, { _type: 'textBlock' }>
+
+// Junta blocos de texto seguidos num grupo, para mostrá-los como caixas lado a lado.
+function groupTexts(blocks: Block[]): (Block | TextB[])[] {
+  const out: (Block | TextB[])[] = []
+  for (const b of blocks) {
+    if (b._type === 'textBlock') {
+      const last = out[out.length - 1]
+      if (Array.isArray(last)) last.push(b)
+      else out.push([b])
+    } else out.push(b)
+  }
+  return out
+}
+
+// Caixa de texto: rótulo pequeno em cinza e o texto logo abaixo.
+function TextBox({ b, lang, delay }: { b: TextB; lang: Lang; delay: number }) {
+  const heading = L(b.heading, lang)
+  const body = pickRich(b.body, lang)
+  if (!heading && !body.length) return null
+  return (
+    <section className="box reveal" style={{ '--d': `${delay}ms` } as React.CSSProperties}>
+      {heading && <h2 className="box__label">{heading}</h2>}
+      {body.length > 0 && (
+        <div className="box__body">
+          <RichText blocks={body} />
+        </div>
+      )}
+    </section>
   )
 }
