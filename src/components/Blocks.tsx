@@ -1,7 +1,8 @@
 import { imageUrl, parseRatio, srcSet } from '@/lib/image'
 import { L, ui, type Lang } from '@/lib/i18n'
 import type { Block, SanityImg } from '@/lib/types'
-import { Vimeo } from './Vimeo'
+import { VideoSet } from './VideoSet'
+import { Vimeo, vimeoEmbedUrl } from './Vimeo'
 import { pickRich, RichText } from './RichText'
 
 function Img({ img, alt, sizes, ratio, eager }: { img: SanityImg; alt: string; sizes: string; ratio?: number; eager?: boolean }) {
@@ -71,17 +72,43 @@ export function Blocks({ blocks, lang, title, start = 0, eagerFirst = true }: { 
             const imgs = (b.images || []).filter((x) => x?.url)
             if (!imgs.length) return null
             const r = parseRatio(b.ratio, 4 / 5)
-            const cols = Math.min(Math.max(imgs.length, 2), 4)
+            const cols = b.layout === 'grid2' ? 2 : Math.min(Math.max(imgs.length, 2), 4)
             return (
-              <figure key={b._key} className={`block-grid block-grid--${cols} reveal reveal--media`}>
+              <figure key={b._key} className={`block-grid block-grid--${cols}${b.layout === 'grid2' ? ' block-grid--wrap' : ''} reveal reveal--media`}>
                 <div className="block-grid__row">
                   {imgs.map((img) => {
                     n++
-                    return <Img key={`${b._key}-${n}`} img={img} alt={`${title} — ${t.image} ${n}`} sizes={`(max-width: 600px) 100vw, ${Math.round(100 / cols)}vw`} ratio={r} />
+                    return <Img key={`${b._key}-${n}`} img={img} alt={L(img?.alt, lang) || `${title} — ${t.image} ${n}`} sizes={`(max-width: 600px) 100vw, ${Math.round(100 / cols)}vw`} ratio={r} />
                   })}
                 </div>
                 <Caption text={L(b.caption, lang)} />
               </figure>
+            )
+          }
+          case 'videoSetBlock': {
+            const items = (b.videos || [])
+              .map((v) => ({ key: v._key, src: v.url ? vimeoEmbedUrl(v.url) : null, label: L(v.label, lang) }))
+              .filter((v): v is { key: string; src: string; label: string } => !!v.src)
+              .map((v) => ({ ...v, title: v.label ? `${title} — ${v.label}` : `${title} — ${t.video}` }))
+            if (!items.length) return null
+            const heading = L(b.heading, lang)
+            const intro = L(b.intro, lang)
+            return (
+              <div key={b._key} className="block-videoset">
+                {(heading || intro) && (
+                  <div className="block-boxes">
+                    <section className="box reveal">
+                      {heading && <h2 className="box__label">{heading}</h2>}
+                      {intro && (
+                        <div className="box__body">
+                          <p>{intro}</p>
+                        </div>
+                      )}
+                    </section>
+                  </div>
+                )}
+                <VideoSet items={items} ratio={parseRatio(b.ratio, 9 / 16)} />
+              </div>
             )
           }
           case 'vimeoBlock':

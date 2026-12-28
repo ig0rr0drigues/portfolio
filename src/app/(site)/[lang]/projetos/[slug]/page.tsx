@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cover = imageUrl(p.cover, 1200, 1200 / 630)
   return {
     title: p.title,
-    description: L(p.description, lang).slice(0, 160) || undefined,
+    description: (L(p.seoDescription, lang) || L(p.description, lang)).slice(0, 160) || undefined,
     openGraph: cover ? { images: [{ url: cover, width: 1200, height: 630 }] } : undefined,
   }
 }

@@ -26,6 +26,7 @@ export function ProjectView({ p, all, lang, basePath, backHref, backLabel, nextL
   const next = all.length > 1 ? all[(i + 1) % all.length] : null
   const type = L(p.type, lang)
   const role = L(p.role, lang)
+  const tagline = L(p.tagline, lang)
   const desc = paragraphs(L(p.description, lang))
   const team = (p.team || []).filter((m) => m.name)
   const recognition = (p.recognition || []).filter(Boolean)
@@ -73,6 +74,11 @@ export function ProjectView({ p, all, lang, basePath, backHref, backLabel, nextL
             </span>
           </span>
         </h1>
+        {tagline && (
+          <p className="project-tagline reveal" style={{ '--d': '120ms' } as React.CSSProperties}>
+            {tagline}
+          </p>
+        )}
         {meta.length > 0 && (
           <p className="project-type reveal" style={{ '--d': '200ms' } as React.CSSProperties}>
             {meta.join(' · ')}
@@ -133,7 +139,10 @@ export function ProjectView({ p, all, lang, basePath, backHref, backLabel, nextL
                 <dd>
                   {team.map((m, j) => (
                     <span key={j} className="credits__person">
-                      {m.role ? <><span className="credits__role">{m.role}</span> {m.name}</> : m.name}
+                      {(() => {
+                        const r = lang === 'en' && m.roleEn ? m.roleEn : m.role
+                        return r ? <><span className="credits__role">{r}</span> {m.name}</> : m.name
+                      })()}
                     </span>
                   ))}
                 </dd>

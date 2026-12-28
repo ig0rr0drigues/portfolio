@@ -66,7 +66,13 @@ export const imageGridBlock = defineType({
       title: 'Imagens',
       type: 'array',
       description: 'De 2 a 4 imagens, na ordem em que aparecem (da esquerda para a direita). Arraste para reordenar.',
-      of: [defineArrayMember({ type: 'image', options: { hotspot: true } })],
+      of: [
+        defineArrayMember({
+          type: 'image',
+          options: { hotspot: true },
+          fields: [defineField({ name: 'alt', title: 'Descrição da imagem (acessibilidade)', type: 'localeString' })],
+        }),
+      ],
       options: { layout: 'grid' },
       validation: (r) => r.required().min(2).max(4),
     }),
@@ -87,6 +93,19 @@ export const imageGridBlock = defineType({
       },
       initialValue: '4:5',
     }),
+    defineField({
+      name: 'layout',
+      title: 'Arranjo',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Todas numa linha', value: 'row' },
+          { title: 'Duas por linha (4 imagens = grade 2×2)', value: 'grid2' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'row',
+    }),
     defineField({ name: 'caption', title: 'Legenda (opcional)', type: 'localeString' }),
   ],
   preview: {
@@ -95,6 +114,45 @@ export const imageGridBlock = defineType({
       const n = Array.isArray(images) ? images.length : 0
       return { title: `Grade de ${n || '—'} imagens`, subtitle: 'Lado a lado', media }
     },
+  },
+})
+
+export const videoSetBlock = defineType({
+  name: 'videoSetBlock',
+  title: 'Série de vídeos (Vimeo, lado a lado)',
+  type: 'object',
+  description: 'Vídeos com som, que a pessoa dá play. No celular viram um carrossel. Ao dar play em um, os outros pausam.',
+  fields: [
+    defineField({ name: 'heading', title: 'Título (opcional)', type: 'localeString' }),
+    defineField({ name: 'intro', title: 'Texto de apoio (opcional)', type: 'localeText' }),
+    defineField({
+      name: 'videos',
+      title: 'Vídeos',
+      type: 'array',
+      validation: (r) => r.required().min(2).max(4),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'videoItem',
+          fields: [
+            defineField({ name: 'url', title: 'Link do Vimeo', type: 'url', validation: (r) => r.required() }),
+            defineField({ name: 'label', title: 'Nome (aparece embaixo e no título acessível)', type: 'localeString' }),
+          ],
+          preview: { select: { title: 'label.pt', subtitle: 'url' } },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'ratio',
+      title: 'Proporção',
+      type: 'string',
+      options: { list: [{ title: 'Vertical 9:16', value: '9:16' }, { title: 'Vertical 4:5', value: '4:5' }, { title: 'Quadrada 1:1', value: '1:1' }, { title: 'Horizontal 16:9', value: '16:9' }], layout: 'radio' },
+      initialValue: '9:16',
+    }),
+  ],
+  preview: {
+    select: { title: 'heading.pt', videos: 'videos' },
+    prepare: ({ title, videos }) => ({ title: title || 'Série de vídeos', subtitle: `${Array.isArray(videos) ? videos.length : 0} vídeos` }),
   },
 })
 
